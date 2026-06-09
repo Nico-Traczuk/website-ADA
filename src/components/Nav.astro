@@ -13,11 +13,13 @@ const links = [
   data-home={isHome ? "true" : "false"}
   class="site-header fixed top-0 left-0 right-0 z-50 transition-colors duration-300"
 >
-  <nav aria-label="Primary" class="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex items-center justify-between">
-    <a href="/" class="logo font-display text-xl tracking-tight" aria-label="Olivetta — Home">
+  <nav aria-label="Primary" class="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex items-center justify-between gap-4">
+    <a href="/" class="logo font-display text-xl tracking-tight relative z-10" aria-label="Olivetta — Home">
       Olive<span class="text-clay">tta</span>
     </a>
-    <ul class="flex items-center gap-7 text-sm font-medium">
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
       {links.map(({ href, label }) => (
         <li>
           <a
@@ -30,12 +32,52 @@ const links = [
         </li>
       ))}
       <li>
-        <a href="/contact" class="nav-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-colors">
+        <a href="/contact" class="nav-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-colors whitespace-nowrap">
           Book a table
         </a>
       </li>
     </ul>
+
+    <!-- Mobile toggle -->
+    <button
+      id="nav-toggle"
+      type="button"
+      class="md:hidden relative z-10 inline-flex items-center justify-center w-11 h-11 rounded-full nav-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+    >
+      <span class="nav-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
   </nav>
+
+  <!-- Mobile panel -->
+  <div
+    id="mobile-menu"
+    class="mobile-panel md:hidden"
+    hidden
+  >
+    <ul class="flex flex-col gap-2 px-6 py-8 text-cream">
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class="mobile-link block py-3 text-2xl font-display"
+            aria-current={pathname === href ? "page" : undefined}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+      <li class="mt-4">
+        <a href="/contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cream text-charcoal font-semibold">
+          Book a table
+        </a>
+      </li>
+    </ul>
+  </div>
 </header>
 
 <style>
@@ -46,7 +88,7 @@ const links = [
   .site-header .nav-cta { background: #f5ede1; color: #2a221c; }
   .site-header .nav-cta:hover { background: #c98a5b; color: #f5ede1; }
 
-  /* Non-home pages: dark text on cream background by default */
+  /* Non-home pages: dark backdrop by default */
   .site-header[data-home="false"] {
     background: rgba(245, 237, 225, 0.92);
     backdrop-filter: saturate(140%) blur(10px);
@@ -57,7 +99,7 @@ const links = [
   .site-header[data-home="false"] .nav-cta { background: #2a221c; color: #f5ede1; }
   .site-header[data-home="false"] .nav-cta:hover { background: #a35f33; }
 
-  /* Scrolled state (any page): cream backdrop + dark text */
+  /* Scrolled state */
   .site-header.is-scrolled {
     background: rgba(245, 237, 225, 0.92);
     backdrop-filter: saturate(140%) blur(10px);
@@ -67,17 +109,95 @@ const links = [
   .site-header.is-scrolled .nav-link { color: #2a221c; }
   .site-header.is-scrolled .nav-cta { background: #2a221c; color: #f5ede1; }
   .site-header.is-scrolled .nav-cta:hover { background: #a35f33; }
+
+  /* Mobile toggle button */
+  .nav-toggle { color: inherit; background: rgba(245, 237, 225, 0.15); }
+  .site-header[data-home="false"] .nav-toggle,
+  .site-header.is-scrolled .nav-toggle { background: rgba(42, 34, 28, 0.08); color: #2a221c; }
+
+  .nav-bars { display: inline-flex; flex-direction: column; gap: 5px; width: 22px; }
+  .nav-bars span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+    transform-origin: center;
+  }
+  #nav-toggle[aria-expanded="true"] .nav-bars span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  #nav-toggle[aria-expanded="true"] .nav-bars span:nth-child(2) { opacity: 0; }
+  #nav-toggle[aria-expanded="true"] .nav-bars span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile panel */
+  .mobile-panel {
+    position: fixed;
+    inset: 0;
+    background: #2a221c;
+    padding-top: 5rem;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.7, 0, 0.2, 1);
+    z-index: 5;
+  }
+  .mobile-panel[data-open="true"] { transform: translateX(0); }
+  .mobile-panel .mobile-link {
+    color: #f5ede1;
+    border-bottom: 1px solid rgba(245, 237, 225, 0.1);
+    transition: color 0.2s ease, padding-left 0.3s ease;
+  }
+  .mobile-panel .mobile-link:hover,
+  .mobile-panel .mobile-link:focus-visible { color: #c98a5b; padding-left: 0.5rem; }
+  .mobile-panel .mobile-link[aria-current="page"] { color: #c98a5b; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-panel { transition: none; }
+    .nav-bars span { transition: none; }
+  }
 </style>
 
 <script>
   const initHeader = () => {
     const header = document.getElementById("site-header");
+    const toggle = document.getElementById("nav-toggle") as HTMLButtonElement | null;
+    const panel = document.getElementById("mobile-menu") as HTMLElement | null;
     if (!header) return;
-    const onScroll = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 80);
-    };
+
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 80);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+
+    if (!toggle || !panel) return;
+
+    let isOpen = false;
+    const setOpen = (open: boolean) => {
+      isOpen = open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (open) {
+        panel.hidden = false;
+        requestAnimationFrame(() => panel.setAttribute("data-open", "true"));
+        document.body.style.overflow = "hidden";
+        const firstLink = panel.querySelector<HTMLAnchorElement>("a");
+        firstLink?.focus();
+      } else {
+        panel.removeAttribute("data-open");
+        document.body.style.overflow = "";
+        setTimeout(() => { if (!isOpen) panel.hidden = true; }, 350);
+        toggle.focus();
+      }
+    };
+
+    toggle.addEventListener("click", () => setOpen(!isOpen));
+
+    // Close on link click
+    panel.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => setOpen(false))
+    );
+
+    // Close on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen) setOpen(false);
+    });
   };
   document.addEventListener("astro:page-load", initHeader);
 </script>

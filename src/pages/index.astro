@@ -45,35 +45,40 @@ const ingredients = [
   </section>
 
   <!-- PINNED STORY -->
-  <section data-story class="story bg-cream-soft">
-    <div class="story-stage">
-      <div class="story-inner max-w-3xl text-center">
-        <article class="story-panel">
-          <p class="eyebrow">Chapter I</p>
-          <h2 class="font-display text-5xl md:text-6xl mt-4">Fire & flour.</h2>
-          <p class="mt-6 text-lg text-ink/75 leading-relaxed">
-            Every morning at four, the oven is lit. By the time the city wakes,
-            the bricks are at seven hundred degrees and the dough is ready.
-          </p>
-        </article>
-        <article class="story-panel">
-          <p class="eyebrow">Chapter II</p>
-          <h2 class="font-display text-5xl md:text-6xl mt-4">Hands & time.</h2>
-          <p class="mt-6 text-lg text-ink/75 leading-relaxed">
-            Pasta is rolled by hand. Sauces simmer for hours. Nothing here is
-            in a hurry — and neither should you be.
-          </p>
-        </article>
-        <article class="story-panel">
-          <p class="eyebrow">Chapter III</p>
-          <h2 class="font-display text-5xl md:text-6xl mt-4">A long table.</h2>
-          <p class="mt-6 text-lg text-ink/75 leading-relaxed">
-            We believe meals are meant to be shared. Pull up a chair. Stay a while.
-            The bread is on the way.
-          </p>
-        </article>
+  <section data-story class="story">
+    <article class="story-panel" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=2400&q=80');">
+      <div class="story-overlay" aria-hidden="true"></div>
+      <div class="story-content">
+        <p class="eyebrow text-clay">Chapter I</p>
+        <h2 class="font-display text-5xl md:text-7xl mt-4 text-cream">Fire & flour.</h2>
+        <p class="mt-6 text-lg text-cream/90 leading-relaxed">
+          Every morning at four, the oven is lit. By the time the city wakes,
+          the bricks are at seven hundred degrees and the dough is ready.
+        </p>
       </div>
-    </div>
+    </article>
+    <article class="story-panel" style="background-image: url('https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=2400&q=80');">
+      <div class="story-overlay" aria-hidden="true"></div>
+      <div class="story-content">
+        <p class="eyebrow text-clay">Chapter II</p>
+        <h2 class="font-display text-5xl md:text-7xl mt-4 text-cream">Hands & time.</h2>
+        <p class="mt-6 text-lg text-cream/90 leading-relaxed">
+          Pasta is rolled by hand. Sauces simmer for hours. Nothing here is
+          in a hurry — and neither should you be.
+        </p>
+      </div>
+    </article>
+    <article class="story-panel" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2400&q=80');">
+      <div class="story-overlay" aria-hidden="true"></div>
+      <div class="story-content">
+        <p class="eyebrow text-clay">Chapter III</p>
+        <h2 class="font-display text-5xl md:text-7xl mt-4 text-cream">A long table.</h2>
+        <p class="mt-6 text-lg text-cream/90 leading-relaxed">
+          We believe meals are meant to be shared. Pull up a chair. Stay a while.
+          The bread is on the way.
+        </p>
+      </div>
+    </article>
   </section>
 
   <!-- FEATURED DISHES -->
@@ -117,36 +122,45 @@ const ingredients = [
     to   { transform: translateX(-50%); }
   }
 
-  /* Story: animated mode (default) — pinned + cross-fade panels */
-  .story { position: relative; height: 100vh; overflow: hidden; }
-  .story-stage {
-    position: absolute; inset: 0;
-    display: grid; place-items: center;
-    padding: 0 1.5rem;
+  /* Story: animated mode (default) — pinned, cross-fade full-bleed panels */
+  .story {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: grid;
   }
-  .story-inner { position: relative; }
   .story-panel {
     grid-area: 1 / 1;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    display: grid;
+    place-items: center;
+    padding: 0 1.5rem;
   }
-  .story-inner { display: grid; }
   .story-panel:not(:first-child) { opacity: 0; }
+  .story-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(26,20,16,0.55) 0%, rgba(26,20,16,0.78) 100%);
+  }
+  .story-content {
+    position: relative;
+    max-width: 48rem;
+    text-align: center;
+  }
 
-  /* Reduced motion / no-JS fallback: stack panels as a normal readable section */
+  /* Reduced motion / no-JS fallback: stack as a normal vertical sequence */
   @media (prefers-reduced-motion: reduce) {
-    .story { height: auto; overflow: visible; }
-    .story-stage {
-      position: static;
+    .story {
+      height: auto;
+      overflow: visible;
       display: block;
-      padding: 5rem 1.5rem;
-    }
-    .story-inner {
-      display: block;
-      margin: 0 auto;
     }
     .story-panel {
       opacity: 1 !important;
-      margin-bottom: 4rem;
+      min-height: 60vh;
+      padding: 5rem 1.5rem;
     }
-    .story-panel:last-child { margin-bottom: 0; }
   }
 </style>
