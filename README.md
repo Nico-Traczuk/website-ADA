@@ -1,43 +1,61 @@
-# Astro Starter Kit: Minimal
+# Olivetta — Gastronomy Demo
 
-```sh
-npm create astro@latest -- --template minimal
+A demo restaurant website built with **Astro + Tailwind v4 + GSAP**, designed to showcase two things at the same time:
+
+1. **Cool animations and transitions** — scroll storytelling, page morphs, magnetic CTAs, smooth scroll.
+2. **WCAG 2.1 Level AA accessibility** — the standard the ADA references in practice.
+
+## Stack
+
+- [Astro](https://astro.build) (static, zero JS by default)
+- Tailwind CSS v4
+- GSAP + ScrollTrigger (animation)
+- Lenis (smooth scroll)
+- Astro View Transitions API (page morphs)
+
+## Run locally
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Open http://localhost:4321
 
-## 🚀 Project Structure
+## Build
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run build      # outputs to /dist
+npm run preview    # preview the build locally
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Animation highlights
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- Hero: image mask reveal + slow Ken Burns + headline line stagger
+- Pinned scroll story (3 chapters) using GSAP ScrollTrigger
+- Ingredient marquee
+- Menu grid → dish detail morph via Astro View Transitions (`view-transition-name`)
+- Magnetic CTA buttons (desktop only)
+- Scroll-triggered staggered reveals
+- Lenis smooth scroll
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Accessibility highlights
 
-## 🧞 Commands
+- Global `prefers-reduced-motion` guard in both CSS and JS — every animation has a no-motion fallback (WCAG 2.3.3)
+- Skip-to-content link, visible focus rings, semantic landmarks (`<header>`, `<nav>`, `<main>`, `<footer>`)
+- One `<h1>` per page, ordered headings, `aria-current` on the active nav link
+- Real `<label>`s tied to inputs, `aria-describedby` for errors, `aria-live="polite"` status region
+- Contrast scrim over hero photography so cream text on photo meets WCAG AA (4.5:1+)
+- Descriptive alt text on every dish image; decorative overlays marked `aria-hidden`
+- Lazy-loaded images
+- Magnetic interactions disabled on coarse pointers (touch devices)
 
-All commands are run from the root of the project, from a terminal:
+## Testing accessibility
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- Lighthouse (Chrome DevTools) → Accessibility → target **100**
+- axe DevTools (Chrome extension) → target **0 violations**
+- Manual: keyboard-only walkthrough, VoiceOver pass, 200% zoom, reduce-motion toggle
 
-## 👀 Want to learn more?
+## License
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Demo project — imagery from Unsplash.
