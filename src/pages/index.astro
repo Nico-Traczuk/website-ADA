@@ -1,0 +1,152 @@
+---
+import Base from "../layouts/Base.astro";
+import menu from "../data/menu.json";
+
+const featured = menu.slice(0, 3);
+const ingredients = [
+  "Saffron", "Stone Fruit", "Sourdough", "Burrata", "Fennel Pollen",
+  "Maldon", "Pecorino", "Sicilian Olive Oil", "Heirloom Tomato", "Wild Mint",
+];
+---
+<Base title="Olivetta — Wood-Fired Mediterranean Kitchen">
+
+  <!-- HERO -->
+  <section data-hero class="relative h-[100svh] min-h-[640px] overflow-hidden">
+    <div
+      data-hero-image
+      class="absolute inset-0 bg-cover bg-center"
+      style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2400&q=80');"
+      role="img"
+      aria-label="A warmly lit dining room with wooden tables and candles."
+    ></div>
+    <!-- contrast scrim for WCAG AA over photography -->
+    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-charcoal/30" aria-hidden="true"></div>
+
+    <div class="relative z-10 h-full flex flex-col justify-end max-w-7xl mx-auto px-6 lg:px-10 pb-24">
+      <p data-hero-meta class="eyebrow text-clay mb-6">Brooklyn · Est. 2014</p>
+      <h1 class="font-display text-cream text-[clamp(3rem,9vw,8rem)] leading-[0.95]">
+        <span class="block overflow-hidden"><span data-hero-line class="block">A table</span></span>
+        <span class="block overflow-hidden"><span data-hero-line class="block italic font-light">around the fire.</span></span>
+      </h1>
+      <div data-hero-meta class="mt-10 flex flex-wrap items-center gap-4">
+        <a href="/menu" class="btn" data-magnetic>Explore the menu →</a>
+        <a href="/contact" class="link-underline text-cream text-sm font-medium">Reserve a table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <section aria-label="Featured ingredients" class="bg-charcoal text-cream py-6 overflow-hidden border-y border-cream/10">
+    <div class="flex gap-12 whitespace-nowrap animate-[marquee_40s_linear_infinite] motion-reduce:animate-none">
+      {[...ingredients, ...ingredients].map((w) => (
+        <span class="font-display text-2xl italic text-cream/80">{w} <span class="text-clay mx-6">✦</span></span>
+      ))}
+    </div>
+  </section>
+
+  <!-- PINNED STORY -->
+  <section data-story class="story bg-cream-soft">
+    <div class="story-stage">
+      <div class="story-inner max-w-3xl text-center">
+        <article class="story-panel">
+          <p class="eyebrow">Chapter I</p>
+          <h2 class="font-display text-5xl md:text-6xl mt-4">Fire & flour.</h2>
+          <p class="mt-6 text-lg text-ink/75 leading-relaxed">
+            Every morning at four, the oven is lit. By the time the city wakes,
+            the bricks are at seven hundred degrees and the dough is ready.
+          </p>
+        </article>
+        <article class="story-panel">
+          <p class="eyebrow">Chapter II</p>
+          <h2 class="font-display text-5xl md:text-6xl mt-4">Hands & time.</h2>
+          <p class="mt-6 text-lg text-ink/75 leading-relaxed">
+            Pasta is rolled by hand. Sauces simmer for hours. Nothing here is
+            in a hurry — and neither should you be.
+          </p>
+        </article>
+        <article class="story-panel">
+          <p class="eyebrow">Chapter III</p>
+          <h2 class="font-display text-5xl md:text-6xl mt-4">A long table.</h2>
+          <p class="mt-6 text-lg text-ink/75 leading-relaxed">
+            We believe meals are meant to be shared. Pull up a chair. Stay a while.
+            The bread is on the way.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED DISHES -->
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 py-28">
+    <div class="flex items-end justify-between flex-wrap gap-6 mb-14 reveal">
+      <div>
+        <p class="eyebrow">From the kitchen</p>
+        <h2 class="font-display text-5xl md:text-6xl mt-3">Tonight's table.</h2>
+      </div>
+      <a href="/menu" class="link-underline text-sm font-semibold">See full menu →</a>
+    </div>
+
+    <ul class="grid md:grid-cols-3 gap-8 reveal-stagger" role="list">
+      {featured.map((dish) => (
+        <li class="group">
+          <a href={`/menu/${dish.slug}`} class="block">
+            <div class="aspect-[4/5] overflow-hidden rounded-lg bg-cream-soft">
+              <img
+                src={dish.image}
+                alt={`${dish.name} — ${dish.description}`}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+                style={`view-transition-name: dish-${dish.slug};`}
+              />
+            </div>
+            <div class="mt-5 flex items-baseline justify-between gap-4">
+              <h3 class="font-display text-2xl">{dish.name}</h3>
+              <span class="font-display text-xl text-clay-dark">${dish.price}</span>
+            </div>
+            <p class="mt-2 text-sm text-ink/70 leading-relaxed">{dish.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Story: animated mode (default) — pinned + cross-fade panels */
+  .story { position: relative; height: 100vh; overflow: hidden; }
+  .story-stage {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    padding: 0 1.5rem;
+  }
+  .story-inner { position: relative; }
+  .story-panel {
+    grid-area: 1 / 1;
+  }
+  .story-inner { display: grid; }
+  .story-panel:not(:first-child) { opacity: 0; }
+
+  /* Reduced motion / no-JS fallback: stack panels as a normal readable section */
+  @media (prefers-reduced-motion: reduce) {
+    .story { height: auto; overflow: visible; }
+    .story-stage {
+      position: static;
+      display: block;
+      padding: 5rem 1.5rem;
+    }
+    .story-inner {
+      display: block;
+      margin: 0 auto;
+    }
+    .story-panel {
+      opacity: 1 !important;
+      margin-bottom: 4rem;
+    }
+    .story-panel:last-child { margin-bottom: 0; }
+  }
+</style>

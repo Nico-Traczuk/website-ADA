@@ -1,0 +1,59 @@
+---
+import Base from "../../layouts/Base.astro";
+import menu from "../../data/menu.json";
+
+export function getStaticPaths() {
+  return menu.map((dish) => ({ params: { slug: dish.slug }, props: { dish } }));
+}
+
+const { dish } = Astro.props;
+const idx = menu.findIndex((d) => d.slug === dish.slug);
+const next = menu[(idx + 1) % menu.length];
+---
+<Base title={`${dish.name} — Olivetta`} description={dish.description}>
+  <article class="max-w-7xl mx-auto px-6 lg:px-10 pt-32 pb-24">
+    <a href="/menu" class="link-underline text-sm font-medium">← Back to menu</a>
+
+    <div class="mt-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div class="aspect-[4/5] overflow-hidden rounded-xl bg-cream-soft">
+        <img
+          src={dish.image}
+          alt={`${dish.name} — ${dish.description}`}
+          class="w-full h-full object-cover"
+          style={`view-transition-name: dish-${dish.slug};`}
+        />
+      </div>
+
+      <div class="lg:sticky lg:top-32">
+        <p class="eyebrow reveal">{dish.category}</p>
+        <h1 class="font-display text-5xl md:text-7xl mt-4 reveal">{dish.name}</h1>
+        <p class="mt-2 font-display text-3xl text-clay-dark reveal">${dish.price}</p>
+        <p class="mt-8 text-lg text-ink/75 leading-relaxed reveal">{dish.description}</p>
+
+        <dl class="mt-10 grid grid-cols-2 gap-6 text-sm reveal">
+          <div>
+            <dt class="eyebrow">Pairs with</dt>
+            <dd class="mt-2">Nebbiolo, 2019 — Piedmont</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Allergens</dt>
+            <dd class="mt-2">Gluten, dairy</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Available</dt>
+            <dd class="mt-2">Tue – Sun, dinner only</dd>
+          </div>
+          <div>
+            <dt class="eyebrow">Origin</dt>
+            <dd class="mt-2">Local & seasonal</dd>
+          </div>
+        </dl>
+
+        <div class="mt-10 flex gap-4">
+          <a href="/contact" class="btn" data-magnetic>Reserve a table</a>
+          <a href={`/menu/${next.slug}`} class="btn btn-outline">Next dish →</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>

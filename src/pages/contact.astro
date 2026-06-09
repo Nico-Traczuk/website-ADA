@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Reservations — Olivetta">
+  <section class="max-w-5xl mx-auto px-6 lg:px-10 pt-40 pb-24 grid lg:grid-cols-2 gap-16">
+    <div>
+      <p class="eyebrow reveal">Reservations</p>
+      <h1 class="font-display text-6xl md:text-7xl mt-4 reveal">Pull up a chair.</h1>
+      <p class="mt-6 text-lg text-ink/75 reveal">
+        We hold the room four weeks out. For parties larger than six, please give us a call.
+      </p>
+      <div class="mt-10 space-y-2 text-sm reveal">
+        <p><span class="eyebrow mr-2">Phone</span><a href="tel:+17185550112" class="link-underline">(718) 555-0112</a></p>
+        <p><span class="eyebrow mr-2">Email</span><a href="mailto:hello@olivetta.example" class="link-underline">hello@olivetta.example</a></p>
+        <p><span class="eyebrow mr-2">Hours</span>Tue – Sun · 5:30pm – 11pm</p>
+      </div>
+    </div>
+
+    <form id="reserve-form" class="space-y-5 reveal" novalidate>
+      <div>
+        <label for="name" class="block text-sm font-semibold mb-1.5">Your name</label>
+        <input id="name" name="name" type="text" required autocomplete="name"
+          class="w-full rounded-md border border-charcoal/25 bg-cream-soft/40 px-4 py-3 focus:bg-cream"
+          aria-describedby="name-error" />
+        <p id="name-error" class="text-sm text-clay-dark mt-1 hidden" role="alert"></p>
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1.5">Email</label>
+        <input id="email" name="email" type="email" required autocomplete="email"
+          class="w-full rounded-md border border-charcoal/25 bg-cream-soft/40 px-4 py-3 focus:bg-cream"
+          aria-describedby="email-error" />
+        <p id="email-error" class="text-sm text-clay-dark mt-1 hidden" role="alert"></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="date" class="block text-sm font-semibold mb-1.5">Date</label>
+          <input id="date" name="date" type="date" required
+            class="w-full rounded-md border border-charcoal/25 bg-cream-soft/40 px-4 py-3 focus:bg-cream" />
+        </div>
+        <div>
+          <label for="party" class="block text-sm font-semibold mb-1.5">Party size</label>
+          <select id="party" name="party" required
+            class="w-full rounded-md border border-charcoal/25 bg-cream-soft/40 px-4 py-3 focus:bg-cream">
+            {[2,3,4,5,6].map((n) => <option value={n}>{n} guests</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="notes" class="block text-sm font-semibold mb-1.5">Notes <span class="font-normal text-ink/70">(allergies, occasion)</span></label>
+        <textarea id="notes" name="notes" rows="3"
+          class="w-full rounded-md border border-charcoal/25 bg-cream-soft/40 px-4 py-3 focus:bg-cream resize-y"></textarea>
+      </div>
+
+      <button type="submit" class="btn w-full justify-center" data-magnetic>Request reservation</button>
+
+      <p id="form-status" aria-live="polite" class="text-sm font-medium min-h-[1.25rem]"></p>
+    </form>
+  </section>
+
+  <script>
+    const init = () => {
+      const form = document.getElementById("reserve-form") as HTMLFormElement | null;
+      if (!form) return;
+      const status = document.getElementById("form-status")!;
+      const nameErr = document.getElementById("name-error")!;
+      const emailErr = document.getElementById("email-error")!;
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        nameErr.classList.add("hidden"); emailErr.classList.add("hidden");
+        const data = new FormData(form);
+        const name = String(data.get("name") || "").trim();
+        const email = String(data.get("email") || "").trim();
+        let ok = true;
+        if (!name) { nameErr.textContent = "Please tell us your name."; nameErr.classList.remove("hidden"); ok = false; }
+        if (!/^\S+@\S+\.\S+$/.test(email)) {
+          emailErr.textContent = "Please enter a valid email address.";
+          emailErr.classList.remove("hidden"); ok = false;
+        }
+        if (!ok) { status.textContent = "Please fix the highlighted fields."; status.style.color = "var(--color-clay-dark)"; return; }
+        status.textContent = `Thanks, ${name}. We'll confirm your table by email.`;
+        status.style.color = "var(--color-olive)";
+        form.reset();
+      });
+    };
+    document.addEventListener("astro:page-load", init);
+  </script>
+</Base>

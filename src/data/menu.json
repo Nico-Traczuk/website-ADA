@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "burrata-stone-fruit",
+    "name": "Burrata & Stone Fruit",
+    "category": "Starters",
+    "price": "16",
+    "description": "Creamy burrata over grilled peaches, basil oil, aged balsamic, sourdough crumble.",
+    "image": "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "wood-fired-focaccia",
+    "name": "Wood-Fired Focaccia",
+    "category": "Starters",
+    "price": "9",
+    "description": "Slow-fermented dough, Sicilian olive oil, sea salt, rosemary from the garden.",
+    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "hand-rolled-cavatelli",
+    "name": "Hand-Rolled Cavatelli",
+    "category": "Pasta",
+    "price": "24",
+    "description": "Semolina cavatelli, slow-braised lamb ragù, mint, pecorino.",
+    "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "saffron-risotto",
+    "name": "Saffron Risotto",
+    "category": "Pasta",
+    "price": "26",
+    "description": "Carnaroli rice, Iranian saffron, brown butter, parmigiano 24-month.",
+    "image": "https://images.unsplash.com/photo-1633964913849-96bb09cfeec5?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "coal-roasted-branzino",
+    "name": "Coal-Roasted Branzino",
+    "category": "Mains",
+    "price": "38",
+    "description": "Whole branzino over embers, salsa verde, charred lemon, fennel pollen.",
+    "image": "https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "dry-aged-ribeye",
+    "name": "Dry-Aged Ribeye",
+    "category": "Mains",
+    "price": "62",
+    "description": "45-day aged ribeye, bone marrow butter, smoked maldon, watercress.",
+    "image": "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "olive-oil-cake",
+    "name": "Olive Oil Cake",
+    "category": "Dessert",
+    "price": "12",
+    "description": "Citrus-scented olive oil cake, mascarpone cream, candied orange.",
+    "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1400&q=80"
+  },
+  {
+    "slug": "affogato",
+    "name": "Affogato al Caffè",
+    "category": "Dessert",
+    "price": "10",
+    "description": "House vanilla bean gelato drowned in a shot of single-origin espresso.",
+    "image": "https://images.unsplash.com/photo-1592318951566-a4b13d4cae16?auto=format&fit=crop&w=1400&q=80"
+  }
+]

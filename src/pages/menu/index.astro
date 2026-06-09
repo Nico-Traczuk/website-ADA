@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import menu from "../../data/menu.json";
+
+const categories = ["All", ...Array.from(new Set(menu.map((m) => m.category)))];
+---
+<Base title="Menu — Olivetta">
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pt-40 pb-12">
+    <p class="eyebrow reveal">Our menu</p>
+    <h1 class="font-display text-6xl md:text-8xl mt-4 reveal">Eat seasonally.</h1>
+    <p class="mt-6 max-w-xl text-lg text-ink/70 reveal">
+      The menu shifts with what arrives at the back door. Here is what's on the
+      table this week.
+    </p>
+
+    <div role="tablist" aria-label="Filter dishes by category" class="mt-12 flex flex-wrap gap-2 reveal">
+      {categories.map((cat, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? "true" : "false"}
+          data-filter={cat}
+          class={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+            i === 0
+              ? "bg-charcoal text-cream border-charcoal"
+              : "bg-transparent text-charcoal border-charcoal/30 hover:border-charcoal"
+          }`}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-6 lg:px-10 pb-32">
+    <ul id="dish-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 reveal-stagger" role="list">
+      {menu.map((dish) => (
+        <li class="group" data-category={dish.category}>
+          <a href={`/menu/${dish.slug}`} class="block">
+            <div class="aspect-[4/5] overflow-hidden rounded-lg bg-cream-soft">
+              <img
+                src={dish.image}
+                alt={`${dish.name} — ${dish.description}`}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+                style={`view-transition-name: dish-${dish.slug};`}
+              />
+            </div>
+            <div class="mt-5 flex items-baseline justify-between gap-4">
+              <h2 class="font-display text-2xl">{dish.name}</h2>
+              <span class="font-display text-xl text-clay-dark">${dish.price}</span>
+            </div>
+            <p class="mt-1 text-xs uppercase tracking-widest text-ink/75">{dish.category}</p>
+            <p class="mt-2 text-sm text-ink/70 leading-relaxed">{dish.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <script>
+    const setup = () => {
+      const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+      const items = document.querySelectorAll<HTMLLIElement>("#dish-grid > li");
+      if (!buttons.length) return;
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.filter!;
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute("aria-selected", active ? "true" : "false");
+            b.classList.toggle("bg-charcoal", active);
+            b.classList.toggle("text-cream", active);
+            b.classList.toggle("border-charcoal", active);
+            b.classList.toggle("border-charcoal/30", !active);
+          });
+          items.forEach((li) => {
+            const show = cat === "All" || li.dataset.category === cat;
+            li.style.display = show ? "" : "none";
+          });
+        });
+      });
+    };
+    document.addEventListener("astro:page-load", setup);
+  </script>
+</Base>
